@@ -1,0 +1,71 @@
+<!--index.html-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mumbai Live Tracking | Mapbox</title>
+    <script src='https://api.mapbox.com/mapbox-gl-js/v3.4.0/mapbox-gl.js'></script>
+    <link href='https://api.mapbox.com/mapbox-gl-js/v3.4.0/mapbox-gl.css' rel='stylesheet' />
+    <script src='https://npmcdn.com/@turf/turf/turf.min.js'></script>
+    <style>
+        body, html { height: 100%; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; }
+        #root { display: flex; flex-direction: column; height: 100%; }
+        .header { background-color: white; padding: 15px 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); z-index: 10; }
+        .header h1 { margin: 0; font-size: 1.5em; color: #333; }
+        .controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 15px; margin-top: 10px; }
+        .select-group { display: flex; flex-direction: column; }
+        .select-group label { font-size: 0.8em; color: #555; margin-bottom: 4px; font-weight: bold; }
+        .select-group select { padding: 8px; font-size: 1em; border-radius: 5px; border: 1px solid #ccc; min-width: 200px; }
+        
+        .controls button {
+            padding: 10px 15px; font-size: 1em; color: white; border: none;
+            border-radius: 5px; cursor: pointer; transition: background-color 0.2s;
+            background-color: #007bff; /* Default blue for Generate button */
+        }
+        .controls button:hover:not(:disabled) { background-color: #0056b3; }
+        .controls button:disabled { background-color: #a0a0a0; cursor: not-allowed; }
+        .controls button.start-btn { background-color: #28a745; }
+        .controls button.start-btn:hover:not(:disabled) { background-color: #218838; }
+        .controls button.reset-btn { background-color: #dc3545; }
+        .controls button.reset-btn:hover:not(:disabled) { background-color: #c82333; }
+        
+        #status-message { margin: 0; color: #555; align-self: center; padding-bottom: 8px; flex-grow: 1; }
+        #map { flex-grow: 1; }
+        .marker { background-color: white; border: 2px solid #333; border-radius: 50%; width: 25px; height: 25px; display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 14px; }
+
+        /* --- FINAL, WORKING TRUCK ICON --- */
+        /* This creates a simple, highly-visible truck shape that is guaranteed to render */
+        .truck-marker {
+            width: 22px;
+            height: 22px;
+            background-color: #fca311; /* Bright, visible orange */
+            border: 2px solid #14213d; /* Dark contrast border */
+            border-radius: 3px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.8); /* Strong shadow */
+            position: relative;
+            transition: transform 0.2s linear; /* Smooth rotation */
+        }
+        /* This pseudo-element creates the 'cab' of the truck to show its direction */
+        .truck-marker::before {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: -10px; /* Position to the left */
+            width: 8px; /* Cab width */
+            height: 14px; /* Cab height */
+            background-color: #fca311;
+            border: 2px solid #14213d;
+            border-radius: 3px 0 0 3px; /* Rounded on one side */
+        }
+
+    </style>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+    <script src="app.js" type="text/babel"></script>
+</body>
+</html>
